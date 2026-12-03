@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Price Drop Tracker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Auth View (shown when logged out) -->
+  <div id="authSection">
+    <h2>Sign In or Register</h2>
+    <label for="authEmail">Email</label>
+    <input id="authEmail" type="email" placeholder="you@example.com" />
+
+    <label for="authPassword">Password</label>
+    <input id="authPassword" type="password" placeholder="••••••••" />
+
+    <div class="btn-row">
+      <button id="loginBtn" type="button">Log In</button>
+      <button id="registerBtn" type="button" class="btn-secondary">Register</button>
+    </div>
+    <div id="authStatus"></div>
+  </div>
+
+  <!-- Main Tracker View (shown when logged in) -->
+  <div id="trackerSection" class="hidden">
+    <div class="header-bar">
+      <span id="loggedInEmail" class="status-muted"></span>
+      <button id="logoutBtn" type="button" class="btn-link">Log out</button>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-bar">
+      <button id="tabTrackBtn" type="button" class="tab-btn active">Track Page</button>
+      <button id="tabItemsBtn" type="button" class="tab-btn">Tracked Items</button>
+    </div>
+
+    <!-- Tab 1: Track Current Page -->
+    <div id="trackTabPanel">
+      <label for="itemName">Item Label <span class="label-optional">(Optional)</span></label>
+      <input id="itemName" type="text" placeholder="e.g., Sony WH-1000XM5 Headphones" />
+
+      <label for="url">Product URL</label>
+      <input id="url" type="text" placeholder="https://..." />
+
+      <label for="targetPrice">Target Price ($)</label>
+      <input id="targetPrice" type="number" step="0.01" placeholder="99.99" />
+
+      <button id="trackBtn" type="button">Bookmark &amp; Track Price</button>
+      <div id="status"></div>
+    </div>
+
+    <!-- Tab 2: Tracked Items & History -->
+    <div id="itemsTabPanel" class="hidden">
+      <div id="bookmarksList">Loading...</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Price History</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header-bar">
+    <a href="popup.html" class="btn-link">← Back</a>
+    <span id="itemTitle" class="bookmark-url">Price History</span>
+  </div>
+
+  <div id="historyStatus" class="status-muted">Loading history...</div>
+
+  <div id="historyContent" class="hidden">
+    <div class="history-stats">
+      <span>Low: <strong id="statLow">-</strong></span>
+      <span>Avg: <strong id="statAvg">-</strong></span>
+      <span>High: <strong id="statHigh">-</strong></span>
+    </div>
+
+    <div id="allTimeLowWrap" class="hidden">
+      <span class="badge-low">ALL-TIME LOW</span>
+    </div>
+
+    <div class="history-chart-wrap">
+      <div class="range-bar">
+        <button type="button" class="range-btn" data-range="7d">7D</button>
+        <button type="button" class="range-btn active" data-range="30d">30D</button>
+        <button type="button" class="range-btn" data-range="90d">90D</button>
+        <button type="button" class="range-btn" data-range="all">All</button>
+      </div>
+      <svg id="priceChart" class="history-chart" viewBox="0 0 320 155" role="img" aria-label="Price history chart">
+        <line x1="44" y1="12" x2="308" y2="12" stroke="#f3f4f6" stroke-width="1" />
+        <text id="yMaxLabel" x="40" y="15" text-anchor="end" font-size="9" fill="#6b7280"></text>
+
+        <line x1="44" y1="72.5" x2="308" y2="72.5" stroke="#f3f4f6" stroke-width="1" />
+        <text id="yMidLabel" x="40" y="75.5" text-anchor="end" font-size="9" fill="#6b7280"></text>
+
+        <line x1="44" y1="133" x2="308" y2="133" stroke="#d1d5db" stroke-width="1" />
+        <text id="yMinLabel" x="40" y="136" text-anchor="end" font-size="9" fill="#6b7280"></text>
+
+        <line x1="44" y1="12" x2="44" y2="133" stroke="#d1d5db" stroke-width="1" />
+        <line id="targetLine" x1="44" y1="72" x2="308" y2="72" stroke="#16a34a" stroke-width="1" stroke-dasharray="3,3" />
+
+        <polyline id="pricePolyline" fill="none" stroke="#2563eb" stroke-width="1.8" points="" />
+        <g id="chartDots"></g>
+
+        <text id="xStartLabel" x="44" y="150" text-anchor="start" font-size="9" fill="#6b7280"></text>
+        <text id="xEndLabel" x="308" y="150" text-anchor="end" font-size="9" fill="#6b7280"></text>
+      </svg>
+
+      <div class="chart-legend">
+        <span>● Blue: Above target</span>
+        <span id="targetLegend" class="price-hit">--- Green: Target</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="history.js"></script>
+</body>
+</html>

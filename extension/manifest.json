@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Price Tracker & Alert Extension",
+  "version": "1.0.0",
+  "description": "Track product prices and get notified when they drop below your target.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Price Tracker"
+  }
+}
