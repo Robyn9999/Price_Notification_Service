@@ -200,14 +200,16 @@ async function loadBookmarks() {
             : "";
           const safeTitle = escapeHtml(item.name || item.url);
           const safeUrl = escapeHtml(item.url);
+          const validHref = /^https?:\/\//i.test(item.url) ? safeUrl : "#";
+
           const subUrlHtml = item.name
-            ? `<div class="bookmark-suburl" title="${safeUrl}">${safeUrl}</div>`
+            ? `<a href="${validHref}" target="_blank" rel="noopener noreferrer" class="bookmark-suburl bookmark-link" title="${safeUrl}">${safeUrl}</a>`
             : "";
 
           return `
             <div class="bookmark-item" data-id="${item.id}" data-target="${item.target_price}">
               <div class="bookmark-header">
-                <div class="bookmark-url" title="${safeTitle}">${safeTitle}</div>
+                <a href="${validHref}" target="_blank" rel="noopener noreferrer" class="bookmark-url bookmark-link" title="${safeUrl}">${safeTitle}</a>
                 <div class="card-actions">
                   <button type="button" class="btn-history" data-id="${item.id}">History</button>
                   <button type="button" class="btn-delete" data-id="${item.id}">Delete</button>
