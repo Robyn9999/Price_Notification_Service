@@ -7,7 +7,7 @@ from app.logging_config import get_logger
 from app.models import Bookmark, PriceHistory, User
 from app.scraper import fetch_product_price
 from app.notifier import send_price_drop_email
-from app.scraper import ScrapeBlockedError, fetch_product_price
+from app.scraper import ScrapeBlockedError, fetch_product_price, PriceNotFoundError
 
 logger = get_logger(__name__, service="celery_worker")
 cache_client = redis.Redis.from_url(settings.redis_cache_url, decode_responses=True)
