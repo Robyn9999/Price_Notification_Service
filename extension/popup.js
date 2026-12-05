@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8000";
+const API_BASE = "http://35.202.144.163:8000";
 
 function cleanTabTitle(rawTitle) {
   if (!rawTitle) return "";
@@ -350,6 +350,15 @@ async function loadBookmarks() {
     if (tab.title && !itemNameInput.value) {
       itemNameInput.value = cleanTabTitle(tab.title);
     }
+  }
+
+  // Restore saved session (open Tracked Items directly if returning from history.html)
+  const params = new URLSearchParams(window.location.search);
+  const initialTab = params.get("tab") === "items" ? "items" : "track";
+
+  const stored = await chrome.storage.local.get(["accessToken", "userEmail"]);
+  if (stored.accessToken) {
+    await setAuthenticatedUI(stored.accessToken, stored.userEmail || "Signed in", initialTab);
   }
 });
 

@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8000";
+const API_BASE = "http://35.202.144.163:8000";
 
 function formatAxisDate(isoString) {
   const d = new Date(isoString);
